@@ -1,0 +1,18 @@
+name: Build Java application
+on: 
+ push:
+    branches:
+      - master
+jobs:
+      buildjob: 
+        runs-on: ubuntu-latest
+        steps:
+          - name: Clone the repo
+            uses: actions/checkout@v5
+          - name: install Java 17 and Maven
+            with:
+              distribution: 'temurin' # See 'Supported distributions' for available options
+              java-version: '17'
+              cache: maven
+          - name: build the Java code
+            run: mvn clean install package
